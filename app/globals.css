@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 220 60% 8%;
+
+    --card: 210 40% 96%;
+    --card-foreground: 220 60% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 60% 8%;
+
+    --primary: 190 90% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 30% 93%;
+    --secondary-foreground: 220 60% 8%;
+
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 15% 46%;
+
+    --accent: 225 80% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 190 90% 42%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --glow-primary: 190 90% 55%;
+    --glow-accent: 225 80% 65%;
+    --surface-glass: 220 40% 98% / 0.7;
+    --surface-glass-border: 220 30% 90% / 0.5;
+    --gradient-mesh-1: 190 90% 85%;
+    --gradient-mesh-2: 225 80% 88%;
+    --gradient-mesh-3: 260 60% 90%;
+    --text-gradient-from: 190 90% 42%;
+    --text-gradient-to: 225 80% 58%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 25% 6%;
+    --foreground: 210 40% 95%;
+    --card: 220 25% 10%;
+    --card-foreground: 210 40% 95%;
+    --popover: 220 25% 8%;
+    --popover-foreground: 210 40% 95%;
+    --primary: 190 90% 50%;
+    --primary-foreground: 220 25% 6%;
+    --secondary: 220 25% 15%;
+    --secondary-foreground: 210 40% 95%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 15% 60%;
+    --accent: 225 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 190 90% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[hsl(var(--surface-glass))] backdrop-blur-xl border border-[hsl(var(--surface-glass-border))] rounded-2xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 30px hsl(var(--glow-primary) / 0.4), 0 0 60px hsl(var(--glow-primary) / 0.15);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 30px hsl(var(--glow-accent) / 0.3), 0 0 60px hsl(var(--glow-accent) / 0.1);
+  }
+
+  .gradient-mesh-bg {
+    background: 
+      radial-gradient(ellipse at 20% 50%, hsl(var(--gradient-mesh-1)) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, hsl(var(--gradient-mesh-2)) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, hsl(var(--gradient-mesh-3)) 0%, transparent 50%),
+      hsl(var(--background));
+  }
+
+  .floating {
+    animation: floating 6s ease-in-out infinite;
+  }
+
+  .floating-delayed {
+    animation: floating 6s ease-in-out 2s infinite;
+  }
+
+  .floating-slow {
+    animation: floating 8s ease-in-out 1s infinite;
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  .scan-line {
+    animation: scanLine 4s linear infinite;
+  }
+
+  .data-stream {
+    animation: dataStream 2s linear infinite;
+  }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(1deg); }
+  66% { transform: translateY(6px) rotate(-1deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(var(--glow-primary) / 0.6), 0 0 80px hsl(var(--glow-primary) / 0.2); }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes dataStream {
+  0% { transform: translateY(-20px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(20px); opacity: 0; }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.08; }
+}
